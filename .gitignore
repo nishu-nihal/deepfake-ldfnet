@@ -1,13 +1,24 @@
+# Python
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
+.ipynb_checkpoints/
 
+# macOS
 .DS_Store
 
+# Sensitive files
+.env
+.env.*
+!.env.example
+
+# Dataset and generated files
 datasets/
 checkpoints/
 outputs/
 
-.ipynb_checkpoints/
-
-.env
+# Backups
+backups/
+*.bak
+*.backup
+*.pre_bn_backup

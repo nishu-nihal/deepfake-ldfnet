@@ -1,0 +1,28 @@
+
+project:
+  name: "Deepfake Detection using LDFNet"
+  seed: 7
+
+data:
+  train_manifest: "datasets/ffpp/manifests/train.csv"
+  val_manifest: "datasets/ffpp/manifests/val.csv"
+  test_manifest: "datasets/ffpp/manifests/test.csv"
+  image_size: 256
+  num_classes: 2
+  real_label: 0
+  fake_label: 1
+
+training:
+  epochs: 5
+  batch_size: 4
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  num_workers: 0
+  early_stopping_patience: 3
+
+model:
+  checkpoint_dir: "checkpoints"
+  best_checkpoint: "checkpoints/ldfnet_best.pth"
+
+evaluation:
+  output_dir: "outputs"

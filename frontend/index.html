@@ -3,14 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Deepfake Detector</title>
+    <title>LDFNet | AI Deepfake Detector</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <main class="container">
+        <header class="header">
+            <div class="logo">LDF<span>Net</span></div>
+            <p class="tagline">AI-Powered Media Forensics</p>
+        </header>
 
-    <h1>AI Deepfake Detector</h1>
+        <section class="hero">
+            <h1>Deepfake Detection System</h1>
+            <p>Analyze images and videos using Local-Global Feature Fusion.</p>
+        </section>
 
-    <p>LDFnet-based deepfake detection system</p>
+        <section class="upload-card">
+            <h2>Image Detection</h2>
+            <p class="description">Upload JPG, JPEG, PNG or WEBP (maximum 10 MB).</p>
 
+            <label for="imageInput" class="upload-area" id="uploadArea">
+                <div class="upload-icon">＋</div>
+                <p><strong>Click to upload</strong> or choose an image</p>
+                <span>Supported formats: JPG, PNG, WEBP</span>
+            </label>
+
+            <input type="file" id="imageInput"
+                   accept=".jpg,.jpeg,.png,.webp" hidden>
+
+            <div class="preview-container" id="previewContainer" hidden>
+                <img id="imagePreview" alt="Selected image preview">
+                <button type="button" id="removeImage" class="remove-button">
+                    Remove image
+                </button>
+            </div>
+
+            <button type="button" id="analyzeButton" disabled>
+                Analyze Image
+            </button>
+
+            <p id="statusMessage" class="status-message" role="status"></p>
+        </section>
+
+        <section class="upload-card">
+            <h2>Video Detection</h2>
+            <p class="description">Upload a video (MP4, MOV, AVI or MKV, maximum 100 MB).</p>
+
+            <label for="videoInput" class="upload-area" id="videoUploadArea">
+                <div class="upload-icon">▶</div>
+                <p><strong>Click to upload</strong> or choose a video</p>
+                <span>Supported formats: MP4, MOV, AVI, MKV</span>
+            </label>
+
+            <input type="file" id="videoInput"
+                   accept=".mp4,.mov,.avi,.mkv" hidden>
+
+            <div class="preview-container" id="videoPreviewContainer" hidden>
+                <video id="videoPreview" controls></video>
+                <button type="button" id="removeVideo" class="remove-button">
+                    Remove video
+                </button>
+            </div>
+
+            <button type="button" id="analyzeVideoButton" disabled>
+                Analyze Video
+            </button>
+
+            <p id="videoStatusMessage" class="status-message" role="status"></p>
+        </section>
+
+        <section class="result-card" id="resultCard" hidden>
+            <h2 id="resultTitle">Analysis Result</h2>
+            <h3 id="prediction"></h3>
+
+            <div class="probability">
+                <div class="probability-heading">
+                    <span>REAL probability</span>
+                    <strong id="realProbability">0%</strong>
+                </div>
+                <div class="progress">
+                    <div id="realBar" class="progress-fill real-fill"></div>
+                </div>
+            </div>
+
+            <div class="probability">
+                <div class="probability-heading">
+                    <span>FAKE probability</span>
+                    <strong id="fakeProbability">0%</strong>
+                </div>
+                <div class="progress">
+                    <div id="fakeBar" class="progress-fill fake-fill"></div>
+                </div>
+            </div>
+
+            <p id="frameCount" class="description"></p>
+
+            <p class="disclaimer">
+                Experimental model: results are not yet validated for reliable
+                real-world deepfake detection.
+            </p>
+
+            <button type="button" id="explainButton">Explain Prediction (Grad-CAM)</button>
+            <div id="explanationSection" hidden>
+                <h2>Explainable AI - Grad-CAM</h2>
+                <p class="description">
+                    This heatmap highlights image regions that influenced the model prediction.
+                </p>
+                <img id="gradcamImage" alt="Grad-CAM explanation heatmap">
+                <p class="disclaimer">
+                    Highlighted regions indicate model attention, not verified manipulation locations.
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Final Year B.Tech Project | LDFNet-based Deepfake Detection</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
