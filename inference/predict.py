@@ -5,12 +5,15 @@ from PIL import Image
 from torchvision import transforms
 
 from model.ldfnet import LDFNet
+from model.multiscale_ldfnet import MultiScaleLDFNet
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 DEFAULT_CHECKPOINT = (
-    PROJECT_ROOT / "checkpoints" / "ldfnet_residual_bn_experiment.pth"
+    PROJECT_ROOT
+    / "checkpoints"
+    / "ldfnet_softmax_controlled_softmax_sge_no_bn.pth"
 )
 
 
@@ -38,9 +41,25 @@ class DeepfakePredictor:
             weights_only=False,
         )
 
-        self.model = LDFNet(
-            use_norm=checkpoint.get("use_norm", False)
-        )
+        attention_mode = checkpoint.get("attention_mode", "softmax")
+        use_norm = checkpoint.get("use_norm", False)
+        architecture = checkpoint.get("architecture", "ldfnet")
+        use_normalization = checkpoint.get("normalize", False)
+
+        if architecture == "multiscale":
+            self.model = MultiScaleLDFNet(
+                use_norm=use_norm,
+                attention_mode=attention_mode,
+            )
+        elif architecture == "ldfnet":
+            self.model = LDFNet(
+                use_norm=use_norm,
+                attention_mode=attention_mode,
+            )
+        else:
+            raise ValueError(
+                f"Unsupported checkpoint architecture: {architecture}"
+            )
 
         self.model.load_state_dict(
             checkpoint["model_state_dict"],
@@ -50,10 +69,26 @@ class DeepfakePredictor:
         self.model.to(self.device)
         self.model.eval()
 
-        self.transform = transforms.Compose([
+        transform_operations = [
             transforms.Resize((256, 256)),
             transforms.ToTensor(),
-        ])
+        ]
+
+        if use_normalization:
+            transform_operations.append(
+                transforms.Normalize(
+                    mean=(0.5, 0.5, 0.5),
+                    std=(0.5, 0.5, 0.5),
+                )
+            )
+
+        self.transform = transforms.Compose(transform_operations)
+
+        print(f"Loaded checkpoint: {self.checkpoint_path.name}")
+        print(f"Attention mode: {attention_mode}")
+        print(f"Architecture: {architecture}")
+        print(f"Input normalization: {use_normalization}")
+        print(f"Device: {self.device}")
 
     def predict(self, image_path):
         image_path = Path(image_path)

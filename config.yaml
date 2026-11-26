@@ -13,12 +13,12 @@ data:
   fake_label: 1
 
 training:
-  epochs: 5
+  epochs: 20
   batch_size: 4
   learning_rate: 0.0001
   weight_decay: 0.0001
   num_workers: 0
-  early_stopping_patience: 3
+  early_stopping_patience: 5
 
 model:
   checkpoint_dir: "checkpoints"

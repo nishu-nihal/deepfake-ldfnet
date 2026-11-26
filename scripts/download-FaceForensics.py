@@ -58,7 +58,7 @@ def parse_args():
 
     server_urls = {
         "EU": "http://canis.vc.in.tum.de:8100/",
-        "EU2": "http://kaldir.vc.in.tum.de/faceforensics/",
+        "EU2": "https://kaldir.vc.in.tum.de/faceforensics/",
         "CA": "http://falas.cmpt.sfu.ca:8100/",
     }
     server_url = server_urls[args.server]

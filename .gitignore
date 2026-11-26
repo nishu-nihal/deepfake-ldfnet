@@ -1,5 +1,7 @@
 # Python
 .venv/
+venv/
+env/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
@@ -12,13 +14,20 @@ __pycache__/
 .env.*
 !.env.example
 
-# Dataset and generated files
+# Datasets and generated files
 datasets/
 checkpoints/
 outputs/
+outputs_ffpp/
 
 # Backups
 backups/
 *.bak
 *.backup
 *.pre_bn_backup
+model/dfm_softmax_backup.py
+
+# Exclude bundled third-party FaceForensics source
+/tools/FaceForensics/classification/
+/tools/FaceForensics/dataset/
+/tools/FaceForensics/images/
